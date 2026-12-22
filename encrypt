@@ -23,7 +23,7 @@ def encryption(message):
                 return gyou,retu
     return None
 
-message = sys.stdin.read()
+message = sys.stdin.read().rstrip("\n")
 if message == "":
     print("入力がありません", file=sys.stderr)
     sys.exit(1)
