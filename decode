@@ -18,18 +18,21 @@ uesugi_cipher = [["い","ろ","は","に","ほ","へ","と"],
                  ["っ","ぃ","\n"]]
 
 
-angou = sys.stdin.read()
+angou = sys.stdin.read().rstrip("\n")
 if angou == "":
     print("入力がありません", file=sys.stderr)
     sys.exit(1)
+if len(angou) % 2 != 0:
+    print("不正な入力です", file=sys.stderr)
+    sys.exit(1)
 times = len(angou)
-for i in range(times):
-    if(i%2 == 0):
-        if isinstance(angou[i],int) and isinstance(angou[i+1],int):
-            first = int(angou[i],16)
-            last = int(angou[i+1],16)
-            ancer = f"{uesugi_cipher[first-1][last-1]}"
-        else:
-            print("不正な入力です", file=sys.stderr)
-            sys.exit(1)
+ancer = ""
+for i in range(0, len(angou), 2):
+    try:
+        first = int(angou[i],16)
+        last = int(angou[i+1],16)
+        ancer += f"{uesugi_cipher[first-1][last-1]}"
+    except (ValueError, IndexError):
+        print("不正な入力です", file=sys.stderr)
+        sys.exit(1)
 print(ancer)
