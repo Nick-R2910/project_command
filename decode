@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 #Uesugi_Cipher_Decoder(上杉暗号解読コード)
+import sys
 uesugi_cipher = [["い","ろ","は","に","ほ","へ","と"],
                  ["ち","り","ぬ","る","を","わ","か"],
                  ["よ","た","れ","そ","つ","ね","な"],
@@ -14,14 +15,21 @@ uesugi_cipher = [["い","ろ","は","に","ほ","へ","と"],
                  ["ず","ぜ","ぞ","だ","ぢ","づ","で"],
                  ["ど","ば","び","ぶ","べ","ぼ","ぱ"],
                  ["ぴ","ぷ","ぺ","ぽ","ゃ","ゅ","ょ"],
-                 ["っ","ぃ"]]
-import sys
-for num in sys.stdin:
-    message = num.strip()
-times = len(message)
+                 ["っ","ぃ","\n"]]
+
+
+angou = sys.stdin.read()
+if angou == "":
+    print("入力がありません", file=sys.stderr)
+    sys.exit(1)
+times = len(angou)
 for i in range(times):
     if(i%2 == 0):
-        first = int(message[i],16)
-        last = int(message[i+1],16)
-        print(f"{uesugi_cipher[first-1][last-1]}",end="")
-print("")
+        if isinstance(angou[i],int) and isinstance(angou[i+1],int):
+            first = int(angou[i],16)
+            last = int(angou[i+1],16)
+            ancer = f"{uesugi_cipher[first-1][last-1]}"
+        else:
+            print("不正な入力です", file=sys.stderr)
+            sys.exit(1)
+print(ancer)
