@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 #Uesugi_Cipher_encryption(上杉暗号化コード)
+import sys
 uesugi_cipher = [["い","ろ","は","に","ほ","へ","と"],
                  ["ち","り","ぬ","る","を","わ","か"],
                  ["よ","た","れ","そ","つ","ね","な"],
@@ -14,20 +15,28 @@ uesugi_cipher = [["い","ろ","は","に","ほ","へ","と"],
                  ["ず","ぜ","ぞ","だ","ぢ","づ","で"],
                  ["ど","ば","び","ぶ","べ","ぼ","ぱ"],
                  ["ぴ","ぷ","ぺ","ぽ","ゃ","ゅ","ょ"],
-                 ["っ","ぃ"]]
+                 ["っ","ぃ","\n"]]
 def encryption(message):
     for gyou,row in enumerate(uesugi_cipher):
         for retu,txt in enumerate(row):
             if(txt == message):
                 return gyou,retu
+    return None
 
-import sys
-for text in sys.stdin:
-    message = text.strip()
+message = sys.stdin.read()
+if message == "":
+    print("入力がありません", file=sys.stderr)
+    sys.exit(1)
+
+result_message = ""
 for i in range(len(message)):
-    gyou,retu = encryption(message[i])
+    moji = encryption(message[i])
+    if moji is None:
+        print("不正な入力です", file=sys.stderr)
+        sys.exit(1)
+
+    gyou,retu = moji
     gyou = format(gyou+1,'x')
     retu = format(retu+1,'x')
-    print(f"{gyou}{retu}",end="")
-print("")
-
+    result_message += f"{gyou}{retu}"
+print(result_message)
